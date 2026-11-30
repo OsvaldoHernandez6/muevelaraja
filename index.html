@@ -91,6 +91,41 @@ nav.tab button.on{color:var(--acc)}
 .rest-hero .e{font-size:44px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:8px 4px}
 .reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:10px 14px;font:600 13px inherit;font-family:inherit;width:100%;margin:6px 0 20px}
+
+.it{align-items:center}
+.exb{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;text-align:left;padding:0;font:inherit;min-width:0;cursor:pointer}
+.exb .tx{flex:1;min-width:0}
+.th{width:58px;height:42px;flex:0 0 58px;background:var(--card2);border-radius:10px}
+.exb .q{margin-left:0}
+.f-ln{fill:none;stroke:var(--tx);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.f-ln.far{stroke:#5d6573}
+.f-tor{stroke-width:7}
+.f-hd{fill:var(--tx)}
+.f-gr{stroke:#2c323b;stroke-width:2}
+.f-mat{fill:#2a3a52}
+.f-eq{fill:none;stroke:#4a525e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.f-eqf{fill:#3a414c}
+.f-tank{fill:#3ad6ff33;stroke:#3ad6ff;stroke-width:2.5}
+.f-chain{stroke:#8b94a3;stroke-width:1.5;stroke-dasharray:3 2}
+.f-roll{fill:#3ad6ff;stroke:#0d0f12;stroke-width:1.5}
+.f-kb{fill:var(--acc)}
+.f-kbh{fill:none;stroke:var(--acc);stroke-width:2.5}
+.f-band{stroke:var(--warn);stroke-width:2.5;stroke-linecap:round}
+.f-tx{fill:var(--acc2);font:700 11px -apple-system,system-ui,sans-serif}
+.exin{max-height:92vh;overflow-y:auto}
+.grab{width:40px;height:5px;border-radius:3px;background:#3a414c;margin:-6px auto 12px}
+.exfig{background:radial-gradient(120% 100% at 50% 0%,#1f2630,#14171c);border:1px solid var(--line);border-radius:18px;padding:10px}
+.exfig svg{width:100%;height:auto;display:block}
+.exhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 4px}
+.exhead h3{margin:0;font-size:21px;letter-spacing:-.01em}
+.exhead .chip{background:#d4ff3a1a;border-color:#d4ff3a55;color:var(--acc);font-weight:700;white-space:nowrap}
+.exd{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.steps{margin:0 0 12px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 36px;font-size:15px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:8px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--acc)}
+.err{background:#ff8a3a14;border:1px solid #ff8a3a40;border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.45;color:#ffd2b3;margin-bottom:12px}
+.err b{color:var(--warn)}
+.ytb{display:grid;place-items:center;background:#ff3a3a;color:#fff;border-radius:14px;padding:14px 0;font-weight:800;font-size:15px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -221,6 +256,17 @@ nav.tab button.on{color:var(--acc)}
   </div>
 </div>
 
+<div class="sheet" id="exs">
+  <div class="in exin">
+    <div class="grab"></div>
+    <div class="exfig"><svg id="exsvg" viewBox="0 0 200 140"></svg></div>
+    <div class="exhead"><h3 id="exn"></h3><span class="chip" id="exq"></span></div>
+    <p class="exd" id="exd"></p>
+    <ol class="steps" id="exsteps"></ol>
+    <div class="err"><b>Evita:</b> <span id="exerr"></span></div>
+    <div class="tctl"><button id="exclose">Cerrar</button><a id="exyt" class="ytb" target="_blank" rel="noopener">▶ Ver video</a></div>
+  </div>
+</div>
 <nav class="tab">
   <button class="on" data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entreno</button>
   <button data-v="diet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4 0-7-3-7-7.5C5 8 9 6 12 8c3-2 7 0 7 5.5 0 4.5-3 7.5-7 7.5Z"/><path d="M12 8c0-2 1-4 3-5"/></svg>Dieta</button>
@@ -323,6 +369,137 @@ const DAYS=[
  {d:"S·D",name:"Fin de semana",rest:true}
 ];
 
+/* ---------- figuras animadas ---------- */
+const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const ST={hd:[100,27],sh:[100,45],el:[102,65],ha:[104,84],hp:[100,85],kn:[100,107],ft:[100,130]};
+const SQ={hd:[108,51],sh:[105,67],el:[118,80],ha:[114,66],hp:[90,106],kn:[115,108],ft:[102,130]};
+const RACK={...ST,el:[110,62],ha:[106,52]};
+const HUP={...ST,el:[101,66],ha:[101,86]};
+const HINGE={hd:[138,54],sh:[124,64],el:[124,84],ha:[123,104],hp:[88,84],kn:[95,107],ft:[100,130]};
+const Q4={hd:[46,90],sh:[60,98],el:[60,113],ha:[60,128],hp:[110,98],kn:[110,128],ft:[140,128]};
+const LIE={hd:[40,118],sh:[56,124],hp:[100,125],kn:[122,104],ft:[138,129],el:[76,127],ha:[96,127]};
+const WA={hd:[100,27],sh:[100,45],hp:[100,85],kn:[108,107],ft:[114,130],kn2:[94,108],ft2:[88,130],el:[94,64],ha:[92,82],el2:[106,64],ha2:[110,82]};
+const WB={...WA,kn:[94,108],ft:[88,130],kn2:[108,107],ft2:[114,130],el:[106,64],ha:[110,82],el2:[94,64],ha2:[92,82]};
+const RA={hd:[106,28],sh:[103,45],hp:[100,84],kn:[118,96],ft:[112,116],kn2:[92,106],ft2:[78,122],el:[92,60],ha:[96,74],el2:[114,58],ha2:[122,48]};
+const RB={...RA,kn:RA.kn2,ft:RA.ft2,kn2:RA.kn,ft2:RA.ft,el:RA.el2,ha:RA.ha2,el2:RA.el,ha2:RA.ha};
+const ROWC={hd:[116,58],sh:[110,74],el:[126,86],ha:[142,96],hp:[96,112],kn:[118,98],ft:[132,116]};
+const ROWF={hd:[60,60],sh:[66,76],el:[56,92],ha:[74,88],hp:[80,112],kn:[106,110],ft:[132,116]};
+const ARMDN={el2:[98,65],ha2:[96,84]};
+
+const EX={
+ roller:{k:[{hd:[42,100],sh:[56,108],el:[54,127],ha:[74,128],hp:[104,114],kn:[128,118],ft:[152,124],rl:[118,123]},{hd:[52,100],sh:[66,108],el:[64,127],ha:[84,128],hp:[114,114],kn:[138,118],ft:[162,124],rl:[118,123]}],pr:["roller","mat"],
+  s:["Apoya la zona a trabajar sobre el roller y descarga parte del peso en manos o antebrazos.","Rueda lento, unos 2–3 cm por segundo, de punta a punta del músculo.","Si encuentras un punto sensible, quédate ahí 20–30 s respirando."],e:"Rodar sobre articulaciones o la zona lumbar. Solo sobre músculo.",y:"foam roller rutina piernas espalda"},
+ catcow:{k:[{...Q4,sp:[85,80],hd:[50,106]},{...Q4,sp:[85,112],hd:[44,84]}],pr:["mat"],
+  s:["En cuatro apoyos: manos bajo hombros, rodillas bajo caderas.","Exhala y redondea la espalda hacia el techo, mentón al pecho.","Inhala y deja caer el ombligo, mirando levemente hacia adelante."],e:"Moverse rápido. Es un movimiento lento, vértebra a vértebra.",y:"gato vaca ejercicio movilidad columna"},
+ wgs:{k:[{hd:[132,72],sh:[120,84],el:[118,106],ha:[116,128],hp:[94,112],kn:[120,108],ft:[122,130],kn2:[72,120],ft2:[48,128],el2:[118,106],ha2:[114,126]},{hd:[132,72],sh:[120,84],el:[118,106],ha:[116,128],hp:[94,112],kn:[120,108],ft:[122,130],kn2:[72,120],ft2:[48,128],el2:[118,64],ha2:[116,44]}],pr:["mat"],
+  s:["Da una zancada larga y apoya ambas manos en el suelo por dentro del pie delantero.","Baja el codo del mismo lado hacia el tobillo.","Gira el tronco y lleva ese brazo al techo siguiendo la mano con la vista."],e:"Apoyar la rodilla de atrás. Mantenla estirada y activa.",y:"world's greatest stretch tutorial español"},
+ pullapart:{k:[{hd:[100,27],sh:[100,45],el:[90,58],ha:[96,56],el2:[110,58],ha2:[104,56],hp:[100,85],kn:[94,107],ft:[92,130],kn2:[106,107],ft2:[108,130]},{hd:[100,27],sh:[100,45],el:[80,46],ha:[60,46],el2:[120,46],ha2:[140,46],hp:[100,85],kn:[94,107],ft:[92,130],kn2:[106,107],ft2:[108,130]}],pr:["front","band:ha-ha2"],
+  s:["Toma la banda con los brazos estirados al frente, a la altura del pecho.","Separa las manos hasta que la banda toque el pecho, juntando escápulas.","Vuelve lento, sin perder la tensión."],e:"Subir los hombros hacia las orejas.",y:"band pull apart técnica"},
+ rower:{k:[ROWC,ROWF],pr:["rower"],
+  s:["Inicio: rodillas flectadas, brazos estirados, tronco levemente adelante.","Empuja con las piernas, luego lleva el tronco atrás y al final tira con los brazos al ombligo.","Regresa en orden inverso: brazos, tronco, piernas. El regreso dura el doble que el tirón."],e:"Tirar con los brazos antes que con las piernas. El 60% de la fuerza sale de las piernas.",y:"técnica remo ergómetro agua"},
+ goblet:{k:[RACK,SQ],pr:["kb"],
+  s:["Sujeta la kettlebell por los cuernos, pegada al pecho, pies al ancho de hombros.","Baja llevando la cadera atrás y abajo, codos por dentro de las rodillas.","Sube empujando el suelo con todo el pie."],e:"Levantar los talones o dejar que las rodillas se vayan hacia adentro.",y:"goblet squat kettlebell técnica"},
+ frontsq:{k:[RACK,SQ],pr:["kb","kb2"],
+  s:["Lleva las dos kettlebells a posición de rack: apoyadas en el antebrazo, codos pegados.","Baja manteniendo el pecho arriba y los codos bajo las pesas.","Sube de forma explosiva sin redondear la espalda."],e:"Dejar caer los codos y que el torso se incline demasiado.",y:"double kettlebell front squat técnica"},
+ rdl:{k:[HUP,HINGE],pr:["kb"],
+  s:["De pie con las kettlebells frente a los muslos, rodillas apenas flectadas.","Lleva la cadera atrás deslizando las pesas por las piernas hasta media canilla.","Vuelve apretando los glúteos, sin arquear la espalda arriba."],e:"Redondear la espalda o convertirlo en sentadilla.",y:"peso muerto rumano kettlebell técnica"},
+ rdl1:{k:[{...HUP,kn2:[100,107],ft2:[100,130]},{...HINGE,kn2:[66,82],ft2:[44,80]}],pr:["kb"],
+  s:["Apoya el peso en una pierna con la rodilla levemente flectada.","Inclina el tronco mientras la pierna libre sube atrás, como un balancín.","Baja hasta sentir el isquio y vuelve apretando el glúteo de apoyo."],e:"Abrir la cadera hacia el costado. Ambas caderas miran al suelo.",y:"single leg romanian deadlift kettlebell"},
+ press:{k:[{...ST,el:[108,64],ha:[106,50],...ARMDN},{...ST,el:[103,26],ha:[104,6],...ARMDN}],pr:["kb"],
+  s:["Parte con la kettlebell en rack, glúteo y abdomen apretados.","Empuja hacia arriba hasta estirar el brazo, bíceps junto a la oreja.","Baja controlado de vuelta al rack."],e:"Arquear la zona lumbar para empujar.",y:"kettlebell overhead press técnica"},
+ row2:{k:[HINGE,{...HINGE,el:[106,70],ha:[112,88]}],pr:["kb"],
+  s:["Inclina el tronco a 45° con la espalda recta, pesas colgando.","Tira de los codos hacia atrás y arriba, pegados al cuerpo.","Aprieta las escápulas 1 s arriba y baja lento."],e:"Tirar con impulso del tronco.",y:"double kettlebell bent over row"},
+ plank:{k:[{hd:[44,102],sh:[58,108],el:[58,127],ha:[78,128],hp:[110,113],kn:[135,120],ft:[160,128]},{hd:[44,102],sh:[58,108],el:[58,127],ha:[78,128],hp:[110,111],kn:[135,120],ft:[160,128]}],pr:["mat"],
+  s:["Antebrazos en el suelo con los codos bajo los hombros.","Cuerpo en línea recta de cabeza a talones.","Aprieta glúteos y abdomen como si te fueran a golpear la guata."],e:"Hundir la cadera o subirla demasiado.",y:"plancha abdominal técnica correcta"},
+ walk:{k:[WA,WB],pr:["tread"],
+  s:["Postura erguida, mirada al frente.","Paso natural, apoyando talón y luego punta.","Brazos acompañan el paso de forma relajada."],e:"Sujetarse de las barandas: baja el trabajo real.",y:"caminar en cinta técnica postura"},
+ incline:{k:[WA,WB],pr:["tread","incline"],
+  s:["Sube la inclinación indicada y ajusta la velocidad.","Tronco erguido o levemente adelante, sin colgarte de las barandas.","Pasos cortos y activos, empujando con el glúteo."],e:"Sujetarse de la consola: anula buena parte del gasto.",y:"incline walking treadmill técnica"},
+ run:{k:[RA,RB],pr:["tread"],
+  s:["Tronco levemente inclinado, hombros relajados.","Pisa bajo tu cadera, con pasos cortos y rápidos.","Brazos a 90°, moviéndose adelante y atrás, no cruzados."],e:"Zancadas largas que caen con el talón muy adelante.",y:"técnica de carrera en cinta"},
+ pallof:{k:[{...ST,el:[106,64],ha:[114,58]},{...ST,el:[120,56],ha:[140,56]}],pr:["band:ha-186,57","anchor:186,57"],
+  s:["Banda anclada a tu costado a la altura del pecho; aléjate hasta que haya tensión.","Empuja las manos al frente sin dejar que el tronco gire.","Aguanta 2 s y vuelve al pecho."],e:"Dejar que la banda te gire. El objetivo es resistir.",y:"pallof press banda elástica"},
+ deadbug:{k:[{...LIE,hp:[100,124],kn:[100,100],ft:[122,100],el:[58,104],ha:[58,84],kn2:[100,100],ft2:[122,100],el2:[58,104],ha2:[58,84]},{...LIE,hp:[100,124],kn:[122,114],ft:[146,118],el:[40,112],ha:[22,110],kn2:[100,100],ft2:[122,100],el2:[58,104],ha2:[58,84]}],pr:["mat"],
+  s:["De espalda, brazos al techo y rodillas a 90° sobre la cadera.","Estira un brazo atrás y la pierna contraria adelante, sin tocar el suelo.","Vuelve y cambia de lado. La zona lumbar siempre pegada al suelo."],e:"Que la espalda baja se despegue del suelo.",y:"dead bug ejercicio técnica"},
+ bridge:{k:[LIE,{...LIE,hp:[100,104]}],pr:["mat","band:kn-kn2"],
+  s:["De espalda, pies apoyados cerca de los glúteos, banda sobre las rodillas.","Empuja con los talones y sube la cadera hasta alinear rodillas, cadera y hombros.","Aprieta glúteos 1 s arriba y baja lento."],e:"Arquear la zona lumbar en vez de usar los glúteos.",y:"puente de glúteo con banda"},
+ monster:{k:[{hd:[100,40],sh:[100,58],el:[90,70],ha:[96,82],el2:[110,70],ha2:[104,82],hp:[100,96],kn:[88,112],ft:[86,130],kn2:[112,112],ft2:[114,130]},{hd:[96,40],sh:[96,58],el:[86,70],ha:[92,82],el2:[106,70],ha2:[100,82],hp:[96,96],kn:[78,112],ft:[72,130],kn2:[110,112],ft2:[114,130]}],pr:["front","band:ft-ft2"],
+  s:["Banda en los tobillos, semi-sentadilla con el pecho arriba.","Da pasos laterales manteniendo la tensión de la banda.","No juntes los pies del todo entre pasos."],e:"Pararse derecho y perder la semi-sentadilla.",y:"monster walk banda elástica"},
+ facepull:{k:[{...ST,el:[118,46],ha:[138,46]},{...ST,el:[88,40],ha:[102,30]}],pr:["band:ha-186,44","anchor:186,44"],
+  s:["Banda anclada frente a ti a la altura de la cara.","Tira hacia la frente separando las manos, codos altos.","Aprieta la espalda alta 1 s y vuelve lento."],e:"Tirar con los codos bajos, como un remo.",y:"face pull banda elástica"},
+ n9090:{k:[{hd:[100,68],sh:[100,84],hp:[100,122],kn:[124,114],ft:[126,128],kn2:[78,116],ft2:[70,128],el:[112,96],ha:[122,104],el2:[88,96],ha2:[80,104]},{hd:[112,72],sh:[108,86],hp:[100,122],kn:[124,114],ft:[126,128],kn2:[78,116],ft2:[70,128],el:[120,100],ha:[128,110],el2:[96,98],ha2:[90,108]}],pr:["mat"],
+  s:["Sentado, una pierna adelante y otra al lado, ambas rodillas a 90°.","Inclina el tronco recto sobre la pierna delantera.","Gira las rodillas al otro lado y repite."],e:"Redondear la espalda al inclinarte.",y:"90 90 hip mobility tutorial"},
+ thoracic:{k:[{...Q4,el:[70,112],ha:[54,92],el2:[60,113],ha2:[60,128]},{...Q4,el:[64,78],ha:[52,92],el2:[60,113],ha2:[60,128]}],pr:["mat"],
+  s:["En cuatro apoyos, una mano en la nuca.","Lleva el codo hacia el brazo de apoyo.","Abre el codo hacia el techo girando la espalda alta, siguiéndolo con la mirada."],e:"Girar desde la cadera. Las caderas no se mueven.",y:"rotación torácica cuadrupedia"},
+ disloc:{k:[{...ST,el:[116,72],ha:[132,90]},{...ST,el:[104,26],ha:[106,6]},{...ST,el:[86,62],ha:[76,80]},{...ST,el:[104,26],ha:[106,6]}],pr:[],
+  s:["Toma la banda con agarre bien ancho y brazos estirados al frente.","Pasa la banda por sobre la cabeza hasta atrás sin doblar los codos.","Vuelve igual. Si cuesta, abre más el agarre."],e:"Doblar los codos o arquear la espalda.",y:"shoulder dislocates banda elástica"},
+ cossack:{k:[{hd:[100,30],sh:[100,48],el:[110,62],ha:[100,70],el2:[90,62],ha2:[100,70],hp:[100,88],kn:[82,108],ft:[68,130],kn2:[118,108],ft2:[132,130]},{hd:[86,58],sh:[88,74],el:[98,84],ha:[104,90],el2:[80,84],ha2:[104,90],hp:[80,110],kn:[62,112],ft:[68,130],kn2:[106,120],ft2:[132,130]}],pr:["front"],
+  s:["Pies muy separados, puntas levemente hacia afuera.","Baja hacia un lado flectando esa rodilla; la otra pierna queda estirada.","Talón de la pierna flectada siempre apoyado. Cambia de lado."],e:"Despegar el talón o redondear la espalda.",y:"cossack squat tutorial"},
+ deepsq:{k:[{...SQ,el:[122,72],ha:[140,70]},{...SQ,hd:[106,53],sh:[103,69],el:[120,74],ha:[138,72]}],pr:[],
+  s:["Baja a la sentadilla más profunda que puedas con los talones apoyados.","Pecho arriba, codos empujando las rodillas hacia afuera.","Respira lento y relaja la cadera en la posición."],e:"Levantar los talones. Tómate de algo si lo necesitas.",y:"deep squat hold movilidad"},
+ ankle:{k:[{hd:[98,46],sh:[98,64],hp:[96,104],kn:[120,106],ft:[122,130],kn2:[84,128],ft2:[62,126],el:[108,82],ha:[120,98]},{hd:[102,46],sh:[102,64],hp:[100,104],kn:[132,108],ft:[122,130],kn2:[84,128],ft2:[62,126],el:[114,82],ha:[130,100]}],pr:["wall:152"],
+  s:["Rodilla atrás en el suelo, pie delantero a unos 10 cm de la pared.","Lleva la rodilla delantera hacia la pared sin despegar el talón.","Vuelve y repite. Aleja el pie si tocas fácil."],e:"Despegar el talón del suelo.",y:"movilidad de tobillo rodilla a la pared"},
+ lunge:{k:[{...ST,el:[100,65],ha:[100,85]},{hd:[100,43],sh:[100,60],el:[100,80],ha:[100,100],hp:[100,100],kn:[120,106],ft:[120,130],kn2:[88,122],ft2:[66,128]}],pr:["kb","kb2"],
+  s:["De pie con una kettlebell en cada mano.","Da un paso largo atrás y baja hasta que la rodilla casi toque el suelo.","Empuja con el pie delantero para volver."],e:"Que la rodilla delantera se vaya hacia adentro.",y:"zancada inversa kettlebell técnica"},
+ floorpress:{k:[{hd:[40,112],sh:[56,118],hp:[100,121],kn:[122,100],ft:[140,128],el:[66,128],ha:[66,108]},{hd:[40,112],sh:[56,118],hp:[100,121],kn:[122,100],ft:[140,128],el:[57,98],ha:[58,78]}],pr:["mat","kb"],
+  s:["De espalda, rodillas flectadas, kettlebells sobre el pecho con codos en el suelo.","Empuja hacia arriba hasta estirar los brazos.","Baja hasta que los codos toquen el suelo, pausa 1 s y repite."],e:"Abrir los codos a 90°. Mantenlos a unos 45° del cuerpo.",y:"kettlebell floor press técnica"},
+ renegade:{k:[{hd:[44,88],sh:[58,96],el:[58,112],ha:[58,128],hp:[110,108],kn:[135,118],ft:[160,128]},{hd:[44,88],sh:[58,96],el:[74,90],ha:[64,106],el2:[58,112],ha2:[58,128],hp:[110,108],kn:[135,118],ft:[160,128]}],pr:["kb","kb2"],
+  s:["Plancha alta sobre las kettlebells, pies más separados que la cadera.","Rema una pesa hacia la cadera sin girar el cuerpo.","Bájala y repite con el otro lado."],e:"Rotar la cadera al remar.",y:"renegade row kettlebell técnica"},
+ swing:{k:[{...HINGE,el:[112,84],ha:[100,102]},{...ST,el:[118,52],ha:[138,50]}],pr:["kb"],
+  s:["Pies algo más anchos que los hombros, pesa entre las piernas como pase de fútbol americano.","Empuja la cadera adelante de forma explosiva; los brazos solo guían.","Deja que la pesa caiga y recíbela llevando la cadera atrás."],e:"Hacer sentadilla o levantar la pesa con los hombros.",y:"kettlebell swing ruso técnica"},
+ farmer:{k:[{...WA,el:[100,65],ha:[100,86],el2:[100,65],ha2:[100,86]},{...WB,el:[100,65],ha:[100,86],el2:[100,65],ha2:[100,86]}],pr:["kb","kb2"],
+  s:["Toma una kettlebell en cada mano con agarre firme.","Camina erguido, hombros abajo y atrás.","Pasos cortos y controlados. Respira normal."],e:"Encorvarte o dejar que los hombros caigan hacia adelante.",y:"farmer carry kettlebell"},
+ thruster:{k:[SQ,{...ST,el:[103,26],ha:[104,6]}],pr:["kb","kb2"],
+  s:["Kettlebells en rack, baja a sentadilla.","Sube explosivo y aprovecha el impulso para empujar las pesas sobre la cabeza.","Baja las pesas al rack mientras vuelves a bajar."],e:"Separar el movimiento en dos. Es un solo gesto fluido.",y:"kettlebell thruster técnica"},
+ hollow:{k:[{hd:[52,106],sh:[66,114],hp:[100,123],kn:[124,116],ft:[148,108],el:[50,108],ha:[34,102]},{hd:[52,106],sh:[66,114],hp:[100,123],kn:[124,118],ft:[148,112],el:[50,110],ha:[34,106]}],pr:["mat"],
+  s:["De espalda, despega hombros y piernas del suelo.","Brazos estirados atrás, zona lumbar pegada al suelo.","Si cuesta, flecta las rodillas o baja los brazos al costado."],e:"Que la zona lumbar se arquee.",y:"hollow hold tutorial"},
+ twist:{k:[{hd:[78,74],sh:[84,90],hp:[102,123],kn:[124,104],ft:[146,118],el:[96,102],ha:[110,104]},{hd:[76,74],sh:[82,90],hp:[102,123],kn:[124,104],ft:[146,118],el:[80,104],ha:[70,112]}],pr:["mat","kb"],
+  s:["Sentado con el tronco inclinado atrás y la kettlebell en el pecho.","Gira el tronco llevando la pesa a un costado de la cadera.","Gira al otro lado. El movimiento sale del tronco, no de los brazos."],e:"Redondear la espalda o mover solo los brazos.",y:"russian twist kettlebell"},
+ sideplank:{k:[{hd:[48,88],sh:[62,98],el:[62,116],ha:[78,128],hp:[110,112],kn:[135,120],ft:[160,128],el2:[62,78],ha2:[62,58]},{hd:[48,88],sh:[62,98],el:[62,116],ha:[78,128],hp:[110,118],kn:[135,120],ft:[160,128],el2:[62,78],ha2:[62,58]}],pr:["mat"],
+  s:["De costado, codo bajo el hombro y pies apilados.","Sube la cadera hasta formar una línea recta.","Si cuesta, apoya la rodilla de abajo."],e:"Dejar que la cadera caiga.",y:"plancha lateral técnica"},
+ hams:{k:[{hd:[92,68],sh:[90,84],hp:[80,122],kn:[110,123],ft:[140,124],el:[104,96],ha:[118,106]},{hd:[122,88],sh:[110,98],hp:[80,122],kn:[110,123],ft:[140,124],el:[126,108],ha:[138,118]}],pr:["mat"],
+  s:["Sentado con la pierna estirada.","Inclínate desde la cadera con la espalda larga.","Detente donde sientas tensión, sin dolor, y respira."],e:"Redondear la espalda para llegar más lejos.",y:"estiramiento isquiotibiales sentado"},
+ hipflex:{k:[{hd:[96,48],sh:[96,66],hp:[96,106],kn:[120,106],ft:[122,130],kn2:[84,128],ft2:[60,126],el:[94,86],ha:[104,98]},{hd:[104,48],sh:[104,66],hp:[106,110],kn:[124,106],ft:[122,130],kn2:[84,128],ft2:[60,126],el:[102,86],ha:[112,100]}],pr:["mat"],
+  s:["Rodilla atrás en el suelo, pie adelante.","Aprieta el glúteo de la pierna de atrás.","Lleva la cadera suavemente adelante hasta sentir el estiramiento."],e:"Arquear la zona lumbar en vez de apretar el glúteo.",y:"estiramiento flexor de cadera rodilla en el suelo"},
+ quad:{k:[{...ST,kn:[102,108],ft:[90,92],el:[94,66],ha:[90,90],kn2:[100,107],ft2:[100,130]},{...ST,hd:[101,27],kn:[100,108],ft:[88,90],el:[94,66],ha:[88,88],kn2:[100,107],ft2:[100,130]}],pr:[],
+  s:["De pie, toma el empeine y lleva el talón al glúteo.","Rodillas juntas, cadera levemente adelante.","Apóyate en una pared si pierdes el equilibrio."],e:"Separar la rodilla hacia adelante o al costado.",y:"estiramiento cuádriceps de pie"},
+ chest:{k:[{...ST,el:[82,46],ha:[82,26],el2:[102,65],ha2:[104,84]},{...ST,hd:[106,28],sh:[106,46],el:[82,46],ha:[82,26],el2:[106,66],ha2:[108,84]}],pr:["wall:78"],
+  s:["Apoya el antebrazo en el marco de la puerta, codo a la altura del hombro.","Da un paso adelante y gira suavemente el cuerpo hacia el lado contrario.","Siente el estiramiento en el pecho, nunca en el hombro."],e:"Forzar si molesta el hombro. Baja el codo.",y:"estiramiento pectoral marco puerta"},
+ child:{k:[{hd:[64,118],sh:[80,116],hp:[118,114],kn:[96,128],ft:[124,128],el:[58,124],ha:[38,127]},{hd:[60,120],sh:[78,118],hp:[124,118],kn:[96,128],ft:[124,128],el:[56,125],ha:[34,127]}],pr:["mat"],
+  s:["De rodillas, siéntate sobre los talones.","Lleva el tronco adelante y estira los brazos en el suelo.","Respira hacia la espalda y deja que se relaje."],e:"Tensar los hombros. Deja caer el peso.",y:"postura del niño yoga"},
+ fig4:{k:[{...LIE,hp:[100,124],kn2:[114,98],ft2:[132,110],kn:[128,112],ft:[112,98],el:[84,110],ha:[110,102]},{...LIE,hp:[100,124],kn2:[108,92],ft2:[126,100],kn:[124,104],ft:[106,94],el:[80,104],ha:[104,96]}],pr:["mat"],
+  s:["De espalda, cruza el tobillo sobre la rodilla contraria.","Toma la pierna de abajo y acércala al pecho.","Mantén la cabeza y los hombros relajados en el suelo."],e:"Levantar la cabeza o tensar el cuello.",y:"estiramiento piriforme figura 4"},
+ calf:{k:[{hd:[118,36],sh:[112,52],el:[130,54],ha:[148,50],hp:[98,88],kn:[118,110],ft:[122,130],kn2:[82,110],ft2:[68,130]},{hd:[120,36],sh:[114,52],el:[132,54],ha:[148,50],hp:[102,90],kn:[124,110],ft:[122,130],kn2:[84,110],ft2:[68,130]}],pr:["wall:152"],
+  s:["Manos en la pared, una pierna adelante y otra atrás estirada.","Talón de atrás pegado al suelo.","Inclina el cuerpo hacia la pared hasta sentir la pantorrilla."],e:"Despegar el talón de atrás.",y:"estiramiento gemelos pared"},
+ breath:{k:[{...LIE,sp:[78,124],el:[74,118],ha:[80,116]},{...LIE,sp:[78,112],el:[74,114],ha:[80,108]}],pr:["mat"],
+  s:["De espalda, rodillas flectadas, una mano en el abdomen.","Inhala por la nariz 4 s inflando el abdomen.","Exhala por la boca 6 s. Repite durante 2 minutos."],e:"Respirar con el pecho y los hombros.",y:"respiración diafragmática acostado"}
+};
+
+function norm(p){const o={...p};["el","ha","kn","ft"].forEach(k=>{if(!o[k+"2"])o[k+"2"]=o[k]});if(!o.sp)o.sp=L(o.sh,o.hp,.5);return o}
+function poseAt(ex,t){const P=ex.k.map(norm),n=P.length,f=t*n,i=Math.floor(f)%n;let u=f-Math.floor(f);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const a=P[i],b=P[(i+1)%n],o={};for(const k in a)o[k]=b[k]?L(a[k],b[k],u):a[k];return o}
+const pt=a=>a[0].toFixed(1)+" "+a[1].toFixed(1);
+function figSVG(ex,p){
+ const pr=ex.pr||[],has=x=>pr.includes(x);let s="";
+ s+=`<line x1="6" y1="131" x2="194" y2="131" class="f-gr"/>`;
+ if(has("mat"))s+=`<rect x="22" y="128.5" width="150" height="3" rx="1.5" class="f-mat"/>`;
+ pr.filter(x=>x.startsWith("wall:")).forEach(x=>{const X=+x.split(":")[1];s+=`<line x1="${X}" y1="8" x2="${X}" y2="131" class="f-eq" stroke-width="4"/>`});
+ if(has("tread"))s+=`<rect x="40" y="131" width="128" height="6" rx="3" class="f-eqf"/><path d="M160 131 L172 62 L150 66" class="f-eq"/>`;
+ if(has("incline"))s+=`<text x="20" y="22" class="f-tx">↗ inclinación</text>`;
+ if(has("rower"))s+=`<line x1="20" y1="121" x2="150" y2="121" class="f-eq"/><circle cx="168" cy="106" r="16" class="f-tank"/><line x1="136" y1="104" x2="138" y2="122" class="f-eq"/><rect x="${(p.hp[0]-10).toFixed(1)}" y="${(p.hp[1]+2).toFixed(1)}" width="20" height="5" rx="2" class="f-eqf"/><line x1="${pt(p.ha).replace(" ",'" y1="')}" x2="154" y2="104" class="f-chain"/>`;
+ if(has("roller")&&p.rl)s+=`<circle cx="${p.rl[0]}" cy="${p.rl[1]}" r="7.5" class="f-roll"/>`;
+ pr.filter(x=>x.startsWith("anchor:")).forEach(x=>{const [X,Y]=x.split(":")[1].split(",");s+=`<rect x="${X-3}" y="${Y-6}" width="8" height="12" rx="2" class="f-eqf"/>`});
+ const far=has("front")?"f-ln":"f-ln far";
+ s+=`<path d="M${pt(p.sh)} L${pt(p.el2)} L${pt(p.ha2)} M${pt(p.hp)} L${pt(p.kn2)} L${pt(p.ft2)}" class="${far}"/>`;
+ s+=`<path d="M${pt(p.sh)} Q${pt(p.sp)} ${pt(p.hp)}" class="f-ln f-tor"/><circle cx="${p.hd[0].toFixed(1)}" cy="${p.hd[1].toFixed(1)}" r="9" class="f-hd"/>`;
+ s+=`<path d="M${pt(p.hp)} L${pt(p.kn)} L${pt(p.ft)} M${pt(p.sh)} L${pt(p.el)} L${pt(p.ha)}" class="f-ln"/>`;
+ const kb=h=>`<g transform="translate(${h[0].toFixed(1)} ${h[1].toFixed(1)})"><path d="M-4 1 Q0 -5 4 1" class="f-kbh"/><circle cy="6" r="6.5" class="f-kb"/></g>`;
+ if(has("kb2"))s+=kb(p.ha2);if(has("kb"))s+=kb(p.ha);
+ pr.filter(x=>x.startsWith("band:")).forEach(x=>{const [a,b]=x.split(":")[1].split("-");const P=v=>p[v]?p[v]:v.split(",").map(Number);let A=P(a),B=P(b);if(a==="ft"){A=[A[0],A[1]-6];B=[B[0],B[1]-6]}s+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" class="f-band"/>`});
+ return s;
+}
+
+const N2ID={"Roller": "roller", "Gato-vaca": "catcow", "World's greatest stretch": "wgs", "Band pull-apart": "pullapart", "Remo suave": "rower", "Goblet squat": "goblet", "Sentadilla frontal doble": "frontsq", "Peso muerto rumano": "rdl", "Peso muerto rumano a una pierna": "rdl1", "Press militar unilateral": "press", "Remo inclinado doble": "row2", "Plancha frontal": "plank", "Remo fuerte / suave": "rower", "Entrada en calor": "walk", "Intervalos": "run", "Bajada": "walk", "Pallof press": "pallof", "Dead bug": "deadbug", "Puente de glúteo con banda": "bridge", "Monster walk": "monster", "Face pull con banda": "facepull", "Figura 4 (piriforme)": "fig4", "Remo progresivo": "rower", "Remo constante": "rower", "Roller completo": "roller", "90/90 de cadera": "n9090", "Rotación torácica en cuadrupedia": "thoracic", "Dislocaciones de hombro": "disloc", "Sentadilla cosaca sin peso": "cossack", "Sentadilla profunda sostenida": "deepsq", "Movilidad de tobillo": "ankle", "Gemelos en pared": "calf", "Zancada inversa": "lunge", "Press de pecho en el suelo": "floorpress", "Remo renegado": "renegade", "Swing ruso a dos manos": "swing", "Swing a una mano": "swing", "Farmer carry": "farmer", "Trotadora en subida": "incline", "Min 1 · Remo": "rower", "Min 2 · Swing ruso": "swing", "Min 3 · Thruster": "thruster", "Min 4 · Trotadora": "run", "Hollow hold": "hollow", "Russian twist": "twist", "Plancha lateral": "sideplank", "2.000 m de remo": "rower", "Isquiotibiales": "hams", "Flexor de cadera": "hipflex", "Cuádriceps de pie": "quad", "Pecho en marco de puerta": "chest", "Postura del niño": "child", "Respiración 4-6": "breath"};
+
 /* ---------- estado ---------- */
 let wk=store.get("wk",0), dy=store.get("dy",Math.min(Math.max(new Date().getDay()-1,0),5));
 if(new Date().getDay()===0||new Date().getDay()===6) dy=5;
@@ -359,8 +536,9 @@ function renderDay(){
  const bl=D.build(wk),p=dayProgress(wk,dy);
  el.innerHTML=`<div class="dayhead"><div><h2>${D.name}</h2><div class="tag">${D.t} · ~${D.min} min</div></div>${ring(p)}</div>`+
   bl.map((b,bi)=>`<div class="block k-${b.k}"><div class="bh"><div class="bi">${b.i}</div><div><h4>${b.t}</h4><p>${b.s}</p></div></div>`+
-   b.items.map((it,ii)=>{const k=key(wk,dy,bi,ii),c=!!chk[k];return`<label class="it ${c?'chk':''}"><input type="checkbox" class="cb" data-k="${k}" ${c?'checked':''}><div><div class="n">${it[0]}</div><div class="d">${it[1]}</div></div><div class="q">${it[2]}</div></label>`}).join("")+`</div>`).join("")+
+   b.items.map((it,ii)=>{const k=key(wk,dy,bi,ii),c=!!chk[k],id=N2ID[it[0]],E=EX[id];return`<div class="it ${c?'chk':''}"><input type="checkbox" class="cb" data-k="${k}" ${c?'checked':''} aria-label="Hecho"><button class="exb" data-id="${id||''}" data-bi="${bi}" data-ii="${ii}">${E?`<svg class="th" viewBox="0 0 200 140">${figSVG(E,poseAt(E,.5))}</svg>`:''}<div class="tx"><div class="n">${it[0]}</div><div class="d">${it[1]}</div></div><div class="q">${it[2]}</div></button></div>`}).join("")+`</div>`).join("")+
   `<div class="legend"><span>🔥 Calentamiento</span><span>🏋️ Fuerza</span><span>🚣 Cardio</span><span>🎯 Core</span><span>🧘 Elongación</span></div>`;
+ el.querySelectorAll(".exb").forEach(b=>b.onclick=()=>{const it=bl[+b.dataset.bi].items[+b.dataset.ii];openEx(b.dataset.id,it)});
  el.querySelectorAll(".cb").forEach(cb=>cb.onchange=()=>{chk[cb.dataset.k]=cb.checked;store.set("chk",chk);cb.closest(".it").classList.toggle("chk",cb.checked);
   el.querySelector(".ring").outerHTML=ring(dayProgress(wk,dy));renderDays()});
 }
@@ -411,6 +589,18 @@ go.onclick=()=>{
  tInt=setInterval(()=>{tLeft=Math.max(0,Math.round((end-Date.now())/1000));clock.textContent=fmt(tLeft);
   if(tLeft<=0){stop();beep();clock.textContent="¡Dale!";tLeft=tSec;setTimeout(()=>clock.textContent=fmt(tSec),2500)}},250);
 };
+
+/* ---------- ficha de ejercicio ---------- */
+const exs=document.getElementById("exs"),exsvg=document.getElementById("exsvg");let exRaf=null,exCur=null,exT0=0;
+function openEx(id,it){const E=EX[id];document.getElementById("exn").textContent=it[0];document.getElementById("exq").textContent=it[2];document.getElementById("exd").textContent=it[1];
+ document.getElementById("exsteps").innerHTML=E?E.s.map(x=>`<li>${x}</li>`).join(""):"";document.getElementById("exerr").textContent=E?E.e:"";
+ document.querySelector("#exs .err").style.display=E?"":"none";
+ document.getElementById("exyt").href="https://www.youtube.com/results?search_query="+encodeURIComponent(E?E.y:it[0]);
+ exCur=E;exT0=performance.now();exs.classList.add("on");if(E){exsvg.style.display="";loop()}else exsvg.style.display="none"}
+function loop(){if(!exCur||!exs.classList.contains("on"))return;const dur=exCur.k.length*1300;const t=((performance.now()-exT0)%dur)/dur;
+ exsvg.innerHTML=figSVG(exCur,poseAt(exCur,matchMedia("(prefers-reduced-motion: reduce)").matches?.5:t));exRaf=requestAnimationFrame(loop)}
+function closeEx(){exs.classList.remove("on");cancelAnimationFrame(exRaf)}
+document.getElementById("exclose").onclick=closeEx;exs.onclick=e=>{if(e.target===exs)closeEx()};
 
 render();
 </script>
