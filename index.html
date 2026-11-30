@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Entreno">
+<meta name="theme-color" content="#0d0f12">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAE+ElEQVR4Xu3dy23jMBSFYXmQbRAjVaSF9L9ICynDJcxCgGDYkcxL8T75f+tYD/Lw6JGM5/L+8bkAf/nHsGAP4QDhgBzNAZoDcjQHaA7I0RygOSBHc4DmgBzNAZoDcjQHaA7I0RygOSBHc4DmgBzNAZoDcjQHaA7I0RygOSBHc4DmgBzNAZoDcm/yjzj7uX05H8EJ39ffE5+2dknxFQypA7EnflBCh6NkJp6FTUnEcEySifgpCfe0Mm0yliXcuQdqjplj8SDIhSZKc5CMe0FGw785ggxETL4V4twcJOOY7/h4hsP3zLNwHCW3cDieczpeY+UTDq+zzctlxBzC4XKeBdiPm3U47M+wEuPRy/db2TOGPBkaz5Aj0/ccjsM6JBZB3lMNP5c9duHwSobqUJY8qY31PYcx1WQsi/r2fRmFw2WFaSdjZbOXBzbjaREOmzN5YDlnlvvaGIyqRTiQVM1w2C9l+z0aUA+HQftNS3ts1cNhz2sRe+1XT8FwYBTdcGj3HlRHeK7frZx5Dqx31XhJtzmQGuHALsVwqF4OceYS2UgxHMiOcMDjsoLsJn2UnfC5tAOXFXBZgVzB5vB6hPbar56C4cAoNcNhv4jt92igZjgwRNlwWC5ly31ZKhsOs+9fq5qMZSkdDoN8FE7GskzwhnSdv+GvRGvHYlX/9fnwWKzWzdaOSOV7Do3CeKCUvCAqh8Nm5mz24qLmZcV4wqpeYgo2h3EyNl771VMtHL4z5Lv34aqFAwOVCkeEhRvhGEapc0PaPSsH7yr6tvl9/a3x/qNIc/TN4s/t63gWX/7Anr7jiaZOc4iIVrbSC/j4KjSHaJl2l4H0g6KjiqlCONqJCuNP57eQSPpwtC/QUfPavp32Y4spfTgatc9oi7FbCyt3OOIvzfhHeCB3OBppLHSNbUYzRTjQp3449Ja43paDSByOLJfzLMf5LHE4Wmgvbu3t+yoeDpxBOLCLcIBwQI7mAM0BOZoDNAfkijeH9ttJ7e37ShyOLG8nsxzns8ThaKS3uPW2HET9cKDbFOHQWOIa24wmdzjiX87jH+GB3OFoN3ahj91aWOnD0b40R81o+3bajy2m9OEQaZ/XPee3kEiFcIgW6Pf1t2+CpR8UHVVMk/5DatG3ePWFqYAKzdH9faAvy+DlD+wpUBulvqT25/bVt8T7PnWgRjKqffd5hFmJcAyjFLmsQEO1cPguXN+9D1ctHN03p+cVS0apG9J7xt/iVS8Wq4LNsbGZM5u9uFAMx/BHxA7aM6e9/RZ641z/DanSJSZCLLTVD8dqYERmiMVqlnAMicg8sVhd3j8+Vdsp+IC+vGBnP/4z5mqOZ8Hn3pfi0wqyUw/Hy95GN+2xVQ8H8iIc2GURDu32m5PBqFqEw+B/hp6NQTKK/+INJxk1B+UxkE1tWDeH2VkVZjmGds2BdKzDYRn8eoxHzzoc3Hx0M06G9T3Hxv48s3MZMYfmWLmcbVJeY+UWDvLRyCsZbpcVri+NHJNh8Zdgjfijmwe+sVh5XlbuRRiLOIKMhvrfkEpNXiFBYhGrObgLCXiHHq457k3SIqHa4l7ocGxKpiRsJjY5wlGmTuIHIl9zwEWUR1kERDiwi3CAcECO5gDNATmaAzQH5GgO0ByQozlAc0CO5gDNATmaAzQH5GgO0ByQozlAc0CO5gDNATmaAzQH5GgO0ByQozlAc0DuP6D6XTvXX9YmAAAAAElFTkSuQmCC">
+<title>Plan Entreno · 4 semanas</title>
+<style>
+:root{
+  --bg:#0d0f12;--card:#16191e;--card2:#1d2128;--line:#262b33;
+  --tx:#f2f4f7;--mut:#8b94a3;--acc:#d4ff3a;--acc2:#3ad6ff;--warn:#ff8a3a;--ok:#5cf2a0;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{padding:18px 0 6px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:30px;line-height:1.05;margin:6px 0 4px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:14px;margin:0}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 0 4px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:10px 14px;border-radius:999px;font:600 14px/1 inherit;font-family:inherit}
+.seg button.on{background:var(--acc);color:#0d0f12;border-color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px 0 4px}
+.days button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;padding:9px 0 8px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px}
+.days b{font-size:15px}.days small{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.days button.on{background:var(--tx);color:#0d0f12;border-color:var(--tx)}.days button.on small{color:#3a3f48}
+.days .dot{width:5px;height:5px;border-radius:50%;background:transparent}
+.days .done .dot{background:var(--ok)}
+.weekinfo{background:linear-gradient(135deg,#1b2210,#16191e 60%);border:1px solid #2c3818;border-radius:var(--r);padding:14px 16px;margin:10px 0}
+.weekinfo h3{margin:0 0 4px;font-size:17px}.weekinfo p{margin:0;color:#c3cab5;font-size:13.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;padding:5px 9px;border-radius:999px;background:#0d0f1299;border:1px solid var(--line);color:var(--tx)}
+.dayhead{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.dayhead h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.dayhead .tag{font-size:12px;color:var(--mut);margin-top:3px}
+.ring{width:54px;height:54px;flex:0 0 54px;position:relative}
+.ring svg{transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700}
+.block{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;overflow:hidden}
+.bh{padding:13px 16px 11px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.bi{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:0 0 30px}
+.bh h4{margin:0;font-size:15px}.bh p{margin:2px 0 0;font-size:12px;color:var(--mut)}
+.k-warm .bi{background:#3ad6ff22}.k-main .bi{background:#d4ff3a22}.k-cardio .bi{background:#ff8a3a22}.k-cool .bi{background:#b48cff22}.k-core .bi{background:#5cf2a022}
+.it{display:flex;gap:12px;padding:12px 16px;border-top:1px solid #1f242b;align-items:flex-start}
+.it:first-of-type{border-top:0}
+.cb{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:0 0 24px;border-radius:8px;border:2px solid #3a414c;margin:1px 0 0;display:grid;place-items:center;background:transparent}
+.cb:checked{background:var(--acc);border-color:var(--acc)}
+.cb:checked::after{content:"";width:6px;height:11px;border:solid #0d0f12;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.it .n{font-weight:650;font-size:15px}
+.it .d{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.4}
+.it .q{margin-left:auto;text-align:right;font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap;padding-left:6px}
+.it.chk .n{color:var(--mut);text-decoration:line-through}
+.note{font-size:13px;color:var(--mut);line-height:1.5;padding:0 4px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:10px 0}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p,.card li{font-size:14px;line-height:1.55;color:#c9ced6}
+.card ul{margin:6px 0 0;padding-left:18px}
+.card li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut)}
+label.f input,label.f select{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px;font:500 16px inherit;font-family:inherit;width:100%}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.res div{background:var(--card2);border-radius:14px;padding:12px 8px;text-align:center}
+.res b{display:block;font-size:20px;color:var(--acc)}.res small{font-size:11px;color:var(--mut)}
+.meal{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.meal:first-of-type{border-top:0}
+.meal .h{font-size:12px;color:var(--acc);font-weight:700;width:74px;flex:0 0 74px;padding-top:2px}
+.meal .c{font-size:14px;line-height:1.5;color:#d6dae0}
+nav.tab{position:fixed;left:0;right:0;bottom:0;background:#0d0f12e8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav.tab button{flex:1;background:none;border:0;color:var(--mut);font:600 11px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px}
+nav.tab button svg{width:24px;height:24px}
+nav.tab button.on{color:var(--acc)}
+.fab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;background:var(--acc);color:#0d0f12;border:0;border-radius:999px;padding:13px 16px;font:800 15px inherit;font-family:inherit;box-shadow:0 10px 30px #d4ff3a33;display:flex;align-items:center;gap:7px}
+.sheet{position:fixed;inset:0;background:#000a;z-index:30;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;border-top:1px solid var(--line)}
+.big{font-size:72px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:6px 0 14px}
+.tbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tbtns button,.tctl button{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:14px 0;font:700 15px inherit;font-family:inherit}
+.tctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tctl .p{background:var(--acc);color:#0d0f12;border-color:var(--acc)}
+.hidden{display:none}
+.rest-hero{text-align:center;padding:30px 16px}
+.rest-hero .e{font-size:44px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:8px 4px}
+.reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:10px 14px;font:600 13px inherit;font-family:inherit;width:100%;margin:6px 0 20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Plan 4 semanas · L a V</div>
+    <h1 id="title">Entreno</h1>
+    <p class="sub">Remo · Trotadora · Kettlebells 2×12 / 2×8 kg · Bandas · Roller</p>
+  </header>
+
+  <!-- ENTRENO -->
+  <section id="v-train">
+    <div class="seg" id="weeks"></div>
+    <div class="weekinfo" id="winfo"></div>
+    <div class="days" id="days"></div>
+    <div id="day"></div>
+    <button class="reset" id="resetWeek">Reiniciar checks de esta semana</button>
+  </section>
+
+  <!-- DIETA -->
+  <section id="v-diet" class="hidden">
+    <div class="card">
+      <h3>Tu meta diaria</h3>
+      <p style="margin-top:0">Ingresa tus datos y calcula calorías y proteína para bajar grasa sin perder músculo.</p>
+      <div class="grid2">
+        <label class="f">Peso (kg)<input id="kg" type="number" inputmode="decimal" placeholder="85"></label>
+        <label class="f">Altura (cm)<input id="cm" type="number" inputmode="numeric" placeholder="175"></label>
+        <label class="f">Edad<input id="age" type="number" inputmode="numeric" placeholder="39"></label>
+        <label class="f">Sexo<select id="sex"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
+      </div>
+      <div class="res" id="res">
+        <div><b>—</b><small>kcal/día</small></div>
+        <div><b>—</b><small>proteína (g)</small></div>
+        <div><b>—</b><small>agua (L)</small></div>
+      </div>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:0">Déficit de ~22% sobre tu gasto con 5 días de entreno. Ritmo esperado: 0,5–1% de tu peso por semana. Si bajas más rápido que eso por 2 semanas seguidas, súmale 150 kcal.</p>
+    </div>
+
+    <div class="card">
+      <h3>Las 6 reglas</h3>
+      <ul>
+        <li><b>Proteína en cada comida</b> (palma y media de la mano): pollo, pavo, huevo, pescado, carne magra, legumbres, quesillo, yogurt griego.</li>
+        <li><b>Medio plato de verduras</b> en almuerzo y cena. Son volumen sin calorías.</li>
+        <li><b>Carbohidrato controlado</b> (un puño): arroz, papa, quinoa, avena, legumbres. Mejor en las comidas cerca del entreno.</li>
+        <li><b>Grasa medida</b>: ¼ palta o 1 cda de aceite de oliva por comida. Ojo con frutos secos: un puñado chico.</li>
+        <li><b>Cero calorías líquidas</b>: bebidas, jugos, alcohol. Agua, té, café, bebida zero.</li>
+        <li><b>Duerme 7–8 h</b>. Dormir poco aumenta el hambre y frena la pérdida de grasa.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Día tipo (~1.900 kcal)</h3>
+      <div class="meal"><div class="h">Desayuno</div><div class="c">3 huevos revueltos con espinaca + ½ marraqueta integral o 40 g de avena + café.</div></div>
+      <div class="meal"><div class="h">Media mañana</div><div class="c">1 yogurt griego sin azúcar + 1 fruta.</div></div>
+      <div class="meal"><div class="h">Almuerzo</div><div class="c">150–180 g de pollo, pescado o posta + ensalada grande + ¾ taza de arroz, quinoa o legumbres + 1 cda de oliva.</div></div>
+      <div class="meal"><div class="h">Once</div><div class="c">Tostada integral con quesillo y tomate, o batido de proteína con agua + fruta.</div></div>
+      <div class="meal"><div class="h">Cena</div><div class="c">Reineta, merluza o tortilla de 2 huevos + verduras salteadas o crema de zapallo (sin crema).</div></div>
+      <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Ajusta las porciones de carbohidrato y grasa para llegar a tu número; la proteína se mantiene.</p>
+    </div>
+
+    <div class="card">
+      <h3>Alrededor del entreno</h3>
+      <ul>
+        <li><b>Antes (60–90'):</b> algo liviano: fruta + yogurt, o tostada con huevo.</li>
+        <li><b>Después:</b> tu comida siguiente con 30–40 g de proteína.</li>
+        <li><b>Hidratación:</b> 500 ml durante la sesión, más si transpiras mucho.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Lista de compras base</h3>
+      <p style="margin:0">Huevos · pechuga de pollo/pavo · reineta o merluza · posta negra · atún al agua · yogurt griego · quesillo · legumbres · arroz · avena · papas · pan integral · palta · aceite de oliva · lechuga, tomate, pepino, espinaca, brócoli, zapallo italiano · frutas de temporada · café/té.</p>
+    </div>
+    <p class="note">Si tienes alguna condición médica, tomas medicamentos o hace tiempo no entrenas, consulta con tu médico antes de partir.</p>
+  </section>
+
+  <!-- GUÍA -->
+  <section id="v-guide" class="hidden">
+    <div class="card">
+      <h3>Cómo usar el plan</h3>
+      <ul>
+        <li>Marca cada ejercicio al terminarlo; el anillo muestra tu avance del día.</li>
+        <li>Usa el botón <b>Descanso</b> para cronometrar las pausas entre series.</li>
+        <li>Terminada la semana 4: haz 1 semana suave (repite S1) y vuelve a partir subiendo una serie o acortando descansos.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Esfuerzo (RPE 1–10)</h3>
+      <ul>
+        <li><b>5–6:</b> cómodo, podrías hablar sin problema.</li>
+        <li><b>7:</b> exigente, te quedan 3 repeticiones.</li>
+        <li><b>8:</b> duro, te quedan 2.</li>
+        <li><b>9:</b> muy duro, te queda 1.</li>
+        <li><b>Zona 2:</b> respiras por la nariz o puedes hablar en frases cortas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Técnica clave</h3>
+      <ul>
+        <li><b>Swing:</b> la fuerza sale de la cadera (como saltar hacia adelante), no de los brazos. Espalda neutra, la pesa flota a la altura del pecho.</li>
+        <li><b>Peso muerto rumano:</b> cadera atrás, rodillas apenas flectadas, pesas pegadas a las piernas, bajas hasta sentir los isquios.</li>
+        <li><b>Goblet squat:</b> codos por dentro de las rodillas, pecho arriba, talones apoyados.</li>
+        <li><b>Remo de agua:</b> piernas → cuerpo → brazos al tirar; brazos → cuerpo → piernas al volver. Proporción 1:2 (rápido al tirar, lento al volver).</li>
+        <li><b>Trotadora caminando inclinada:</b> no te sujetes de las barandas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Para el iPhone</h3>
+      <p style="margin:0">En Safari: botón <b>Compartir</b> → <b>Agregar a pantalla de inicio</b>. Se abre a pantalla completa como una app.</p>
+    </div>
+    <div class="card">
+      <h3>Señales para parar</h3>
+      <p style="margin:0">Dolor agudo en articulaciones, mareo, dolor en el pecho o falta de aire desproporcionada. Si duele una articulación (no el músculo), cambia el ejercicio por otro del mismo grupo.</p>
+    </div>
+  </section>
+</div>
+
+<button class="fab" id="fab">⏱ Descanso</button>
+
+<div class="sheet" id="sheet">
+  <div class="in">
+    <div class="eyebrow" style="text-align:center">Temporizador</div>
+    <div class="big" id="clock">0:60</div>
+    <div class="tbtns">
+      <button data-s="30">30 s</button><button data-s="45">45 s</button><button data-s="60">60 s</button><button data-s="90">90 s</button>
+    </div>
+    <div class="tctl"><button id="tClose">Cerrar</button><button class="p" id="tGo">Iniciar</button></div>
+  </div>
+</div>
+
+<nav class="tab">
+  <button class="on" data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entreno</button>
+  <button data-v="diet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4 0-7-3-7-7.5C5 8 9 6 12 8c3-2 7 0 7 5.5 0 4.5-3 7.5-7 7.5Z"/><path d="M12 8c0-2 1-4 3-5"/></svg>Dieta</button>
+  <button data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Guía</button>
+</nav>
+
+<script>
+/* ---------- storage seguro ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- semanas ---------- */
+const WEEKS=[
+ {n:"Adaptación",f:"Aprende la técnica y crea el hábito. Termina cada sesión sintiendo que podías hacer un poco más.",rpe:"RPE 6–7",sets:3,reps:"10",rest:"90 s",rs:90},
+ {n:"Volumen",f:"Mismas cargas, más repeticiones e intervalos más largos. El gasto calórico sube.",rpe:"RPE 7",sets:3,reps:"12",rest:"75 s",rs:75},
+ {n:"Intensidad",f:"Cargas más pesadas (dobles 12 kg) y una serie extra. Descansos medidos con el temporizador.",rpe:"RPE 8",sets:4,reps:"10",rest:"75 s",rs:75},
+ {n:"Pico",f:"La semana más densa: menos descanso y más trabajo por minuto. El viernes registra tus metros de remo.",rpe:"RPE 8–9",sets:4,reps:"8–10",rest:"60 s",rs:60}
+];
+const pick=(w,a)=>a[w];
+
+/* ---------- bloques comunes ---------- */
+const warm=w=>({k:"warm",i:"🔥",t:"Calentamiento",s:"8 min · roller + movilidad",items:[
+ ["Roller","Cuádriceps, glúteos, dorsal y espalda alta, 30 s cada zona","2'30"],
+ ["Gato-vaca","Lento, respirando en cada posición","8"],
+ ["World's greatest stretch","Zancada, codo al suelo, rotación hacia arriba","4/lado"],
+ ["Band pull-apart","Banda liviana, brazos estirados a la altura del pecho","15"],
+ ["Remo suave","Ritmo bajo, 18–20 paladas/min","3'"]]});
+
+const cool=(extra)=>({k:"cool",i:"🧘",t:"Elongación",s:"6–8 min · 30–45 s por posición",items:[
+ ["Isquiotibiales","Sentado, pierna estirada, espalda larga","40 s/lado"],
+ ["Flexor de cadera","Rodilla al suelo, aprieta el glúteo de atrás","40 s/lado"],
+ ["Cuádriceps de pie","Talón al glúteo, rodillas juntas","30 s/lado"],
+ ["Pecho en marco de puerta","Antebrazo apoyado, gira el cuerpo","30 s/lado"],
+ ["Postura del niño","Brazos adelante, estira el dorsal","45 s"],
+ ...(extra||[])]});
+
+/* ---------- días ---------- */
+const DAYS=[
+ {d:"L",name:"Lunes",t:"Fuerza A + intervalos de remo",min:"50",build:w=>{const W=WEEKS[w];return[
+  warm(w),
+  {k:"main",i:"🏋️",t:"Fuerza A — circuito",s:`${W.sets} vueltas · descanso ${W.rest} al final de cada vuelta`,rest:W.rs,items:[
+   w<2?["Goblet squat","KB 12 kg al pecho, baja controlado en 3 s",W.reps]:["Sentadilla frontal doble","2 × 12 kg en rack, pecho arriba",W.reps],
+   w<2?["Peso muerto rumano","2 × 12 kg, cadera atrás",W.reps]:["Peso muerto rumano a una pierna","KB 12 kg, mano contraria a la pierna de apoyo",`${W.reps}/lado`],
+   w<2?["Press militar unilateral","KB 8 kg, glúteo y abdomen apretados",`${W.reps}/lado`]:["Press militar unilateral","KB 12 kg, si cuesta: 8 kg con pausa de 2 s arriba",`${W.reps}/lado`],
+   ["Remo inclinado doble","2 × 12 kg, tronco a 45°, codos atrás",W.reps],
+   ["Plancha frontal","Codos bajo hombros, glúteo apretado",pick(w,["30 s","40 s","45 s","45 s"])]]},
+  {k:"cardio",i:"🚣",t:"Intervalos de remo",s:pick(w,["6 rondas","8 rondas","10 rondas","8 rondas"]),items:[
+   ["Remo fuerte / suave",pick(w,["1' fuerte (RPE 8) · 1' suave","1' fuerte · 1' suave","45\" fuerte · 45\" suave","1'30\" fuerte · 1' suave"]),pick(w,["12'","16'","15'","20'"])]]},
+  cool()]}},
+ {d:"M",name:"Martes",t:"Intervalos trotadora + core con bandas",min:"45",build:w=>{const W=WEEKS[w];return[
+  warm(w),
+  {k:"cardio",i:"🏃",t:"Intervalos en trotadora",s:"Trote rápido / caminata enérgica",items:[
+   ["Entrada en calor","Caminata 6 km/h, inclinación 2%","3'"],
+   ["Intervalos",pick(w,["6 × (1' trote 8–9 km/h · 2' caminata 6 km/h)","8 × (1' trote · 1'30\" caminata)","8 × (1'30\" trote · 1'30\" caminata)","10 × (1' trote 9–10 km/h · 1' caminata)"]),pick(w,["18'","20'","24'","20'"])],
+   ["Bajada","Caminata 5 km/h","3'"]]},
+  {k:"core",i:"🎯",t:"Core y glúteos con bandas",s:`${W.sets} vueltas · 45 s de descanso`,rest:45,items:[
+   ["Pallof press","Banda anclada al costado, empuja y aguanta 2 s","12/lado"],
+   ["Dead bug","Zona lumbar pegada al suelo","10/lado"],
+   ["Puente de glúteo con banda","Banda sobre las rodillas, empújalas hacia afuera","15"],
+   ["Monster walk","Banda en tobillos, semi-sentadilla","12 pasos/lado"],
+   ["Face pull con banda","Tira hacia la frente, codos altos","15"]]},
+  cool([["Figura 4 (piriforme)","Tobillo sobre rodilla, acerca la pierna","40 s/lado"]])]}},
+ {d:"X",name:"Miércoles",t:"Remo zona 2 + movilidad profunda",min:"45",build:w=>[
+  {k:"warm",i:"🔥",t:"Activación",s:"4 min",items:[
+   ["Remo progresivo","Empieza suave y sube a ritmo de conversación","4'"]]},
+  {k:"cardio",i:"🚣",t:"Remo continuo zona 2",s:"Quema grasa con bajo estrés",items:[
+   ["Remo constante","20–24 paladas/min, podrías hablar en frases cortas",pick(w,["20'","25'","30'","30'"])]]},
+  {k:"core",i:"🌀",t:"Movilidad profunda",s:"15 min · sin apuro",items:[
+   ["Roller completo","Gemelos, isquios, glúteos, cuádriceps, dorsal, espalda alta","4'"],
+   ["90/90 de cadera","Cambia de lado sin manos si puedes","8/lado"],
+   ["Rotación torácica en cuadrupedia","Mano en la nuca, abre el codo al techo","8/lado"],
+   ["Dislocaciones de hombro","Banda tomada ancho, pasa por encima de la cabeza","12"],
+   ["Sentadilla cosaca sin peso","Lado a lado, talón apoyado","6/lado"],
+   ["Sentadilla profunda sostenida","Tómate de algo si lo necesitas","1'"],
+   ["Movilidad de tobillo","Rodilla sobre el pie hacia la pared","10/lado"]]},
+  cool([["Gemelos en pared","Talón abajo, pierna estirada","40 s/lado"]])]},
+ {d:"J",name:"Jueves",t:"Fuerza B + caminata inclinada",min:"55",build:w=>{const W=WEEKS[w];return[
+  warm(w),
+  {k:"main",i:"🏋️",t:"Fuerza B — circuito",s:`${W.sets} vueltas · descanso ${W.rest} al final de cada vuelta`,rest:W.rs,items:[
+   w<2?["Zancada inversa","2 × 8 kg a los costados",`${W.reps}/lado`]:["Zancada inversa","2 × 12 kg a los costados",`${W.reps}/lado`],
+   ["Press de pecho en el suelo","2 × 12 kg, pausa con codos en el suelo",W.reps],
+   ["Remo renegado","2 × 8 kg, pies abiertos, cadera quieta",pick(w,["6/lado","8/lado","8/lado","10/lado"])],
+   w<2?["Swing ruso a dos manos","KB 12 kg, explosivo de cadera",pick(w,["15","20"])]:["Swing a una mano","KB 12 kg, cambia de mano cada serie","10/lado"],
+   ["Farmer carry","2 × 12 kg, camina erguido",pick(w,["30 s","40 s","45 s","60 s"])]]},
+  {k:"cardio",i:"⛰️",t:"Caminata inclinada",s:"Alto gasto, bajo impacto",items:[
+   ["Trotadora en subida",pick(w,["8% · 5,5 km/h","10% · 5,5 km/h","10–12% · 5,5 km/h","12% · 5,5–6 km/h"]),pick(w,["20'","25'","25'","30'"])]]},
+  cool()]}},
+ {d:"V",name:"Viernes",t:"Metabólico: remo + KB + trotadora",min:"45",build:w=>[
+  warm(w),
+  {k:"main",i:"⚡",t:`EMOM ${pick(w,[16,20,24,20])} minutos`,s:"Cada minuto haces 1 estación; descansas lo que sobre del minuto",items:[
+   ["Min 1 · Remo","Fuerte y constante",pick(w,["12 cal","14 cal","15 cal","16 cal"])],
+   ["Min 2 · Swing ruso","KB 12 kg",pick(w,["15","15","18","20"])],
+   ["Min 3 · Thruster","2 × 8 kg: sentadilla + press en un movimiento",pick(w,["8","10","10","12"])],
+   ["Min 4 · Trotadora",pick(w,["Trote rápido 9 km/h","Trote 10 km/h","Trote 10–11 km/h","Carrera 11–12 km/h"]),"40 s"]]},
+  {k:"core",i:"🎯",t:"Remate de core",s:`${pick(w,[2,3,3,3])} vueltas`,items:[
+   ["Hollow hold","Lumbar pegada, brazos sobre la cabeza",pick(w,["20 s","25 s","30 s","35 s"])],
+   ["Russian twist","KB 8 kg, pies apoyados si cuesta","12/lado"],
+   ["Plancha lateral","Cadera alta",pick(w,["20 s/lado","25 s/lado","30 s/lado","30 s/lado"])]]},
+  ...(w===3?[{k:"cardio",i:"📏",t:"Test de remo",s:"Para medir avance",items:[["2.000 m de remo","Ritmo fuerte y parejo. Anota tu tiempo y repítelo en 4 semanas","test"]]}]:[]),
+  cool([["Gemelos en pared","Talón abajo, pierna estirada","40 s/lado"],["Respiración 4-6","Inhala 4 s, exhala 6 s, tendido de espalda","2'"]])]},
+ {d:"S·D",name:"Fin de semana",rest:true}
+];
+
+/* ---------- estado ---------- */
+let wk=store.get("wk",0), dy=store.get("dy",Math.min(Math.max(new Date().getDay()-1,0),5));
+if(new Date().getDay()===0||new Date().getDay()===6) dy=5;
+const chk=store.get("chk",{});
+const key=(w,d,b,i)=>`${w}-${d}-${b}-${i}`;
+
+function dayItems(w,d){const D=DAYS[d];if(D.rest)return[];return D.build(w)}
+function dayProgress(w,d){const bl=dayItems(w,d);let t=0,c=0;bl.forEach((b,bi)=>b.items.forEach((_,ii)=>{t++;if(chk[key(w,d,bi,ii)])c++}));return t?c/t:0}
+
+function renderWeeks(){
+ const el=document.getElementById("weeks");
+ el.innerHTML=WEEKS.map((W,i)=>`<button class="${i===wk?'on':''}" data-w="${i}">Semana ${i+1} · ${W.n}</button>`).join("");
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>{wk=+b.dataset.w;store.set("wk",wk);render()});
+ const W=WEEKS[wk];
+ document.getElementById("winfo").innerHTML=`<h3>Semana ${wk+1}: ${W.n}</h3><p>${W.f}</p><div class="chips"><span class="chip">${W.rpe}</span><span class="chip">${W.sets} vueltas de fuerza</span><span class="chip">Descanso ${W.rest}</span><span class="chip">S·D descanso</span></div>`;
+ document.getElementById("title").textContent=`Semana ${wk+1}`;
+}
+function renderDays(){
+ const el=document.getElementById("days");
+ el.innerHTML=DAYS.map((D,i)=>{const p=D.rest?0:dayProgress(wk,i);return`<button class="${i===dy?'on':''} ${p===1?'done':''}" data-d="${i}"><b>${D.d}</b><small>${D.rest?'libre':D.min+"'"}</small><i class="dot"></i></button>`}).join("");
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>{dy=+b.dataset.d;store.set("dy",dy);render();window.scrollTo({top:document.getElementById("days").offsetTop-10,behavior:"smooth"})});
+}
+function ring(p){const r=22,c=2*Math.PI*r;return`<div class="ring"><svg width="54" height="54"><circle cx="27" cy="27" r="${r}" stroke="#262b33" stroke-width="5" fill="none"/><circle cx="27" cy="27" r="${r}" stroke="#d4ff3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}"/></svg><span>${Math.round(p*100)}%</span></div>`}
+function renderDay(){
+ const D=DAYS[dy],el=document.getElementById("day");
+ if(D.rest){el.innerHTML=`<div class="dayhead"><div><h2>Fin de semana</h2><div class="tag">Recuperación = resultados</div></div></div>
+  <div class="block k-cool"><div class="bh"><div class="bi">🚶</div><div><h4>Sábado · descanso activo</h4><p>Opcional, suave</p></div></div>
+   <div class="it"><div><div class="n">Caminata al aire libre</div><div class="d">Paso cómodo, ideal en cerros o borde costero</div></div><div class="q">30–60'</div></div>
+   <div class="it"><div><div class="n">Roller + elongación</div><div class="d">Las zonas que sientas más cargadas</div></div><div class="q">10'</div></div></div>
+  <div class="block k-warm"><div class="bh"><div class="bi">😴</div><div><h4>Domingo · descanso total</h4><p>Duerme bien y prepara comidas de la semana</p></div></div>
+   <div class="it"><div><div class="n">Meal prep</div><div class="d">Cocina proteína y verduras para 3–4 días</div></div><div class="q">1 h</div></div>
+   <div class="it"><div><div class="n">Pésate</div><div class="d">En ayunas, mismo día y hora. Mira el promedio semanal, no un día suelto</div></div><div class="q">1×/sem</div></div></div>
+  <p class="note">El músculo se recupera y la grasa se pierde también los días libres, siempre que mantengas la alimentación.</p>`;return}
+ const bl=D.build(wk),p=dayProgress(wk,dy);
+ el.innerHTML=`<div class="dayhead"><div><h2>${D.name}</h2><div class="tag">${D.t} · ~${D.min} min</div></div>${ring(p)}</div>`+
+  bl.map((b,bi)=>`<div class="block k-${b.k}"><div class="bh"><div class="bi">${b.i}</div><div><h4>${b.t}</h4><p>${b.s}</p></div></div>`+
+   b.items.map((it,ii)=>{const k=key(wk,dy,bi,ii),c=!!chk[k];return`<label class="it ${c?'chk':''}"><input type="checkbox" class="cb" data-k="${k}" ${c?'checked':''}><div><div class="n">${it[0]}</div><div class="d">${it[1]}</div></div><div class="q">${it[2]}</div></label>`}).join("")+`</div>`).join("")+
+  `<div class="legend"><span>🔥 Calentamiento</span><span>🏋️ Fuerza</span><span>🚣 Cardio</span><span>🎯 Core</span><span>🧘 Elongación</span></div>`;
+ el.querySelectorAll(".cb").forEach(cb=>cb.onchange=()=>{chk[cb.dataset.k]=cb.checked;store.set("chk",chk);cb.closest(".it").classList.toggle("chk",cb.checked);
+  el.querySelector(".ring").outerHTML=ring(dayProgress(wk,dy));renderDays()});
+}
+function render(){renderWeeks();renderDays();renderDay()}
+document.getElementById("resetWeek").onclick=()=>{Object.keys(chk).forEach(k=>{if(k.startsWith(wk+"-"))delete chk[k]});store.set("chk",chk);render()};
+
+/* ---------- navegación ---------- */
+document.querySelectorAll("nav.tab button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav.tab button").forEach(x=>x.classList.toggle("on",x===b));
+ ["train","diet","guide"].forEach(v=>document.getElementById("v-"+v).classList.toggle("hidden",v!==b.dataset.v));
+ document.getElementById("fab").style.display=b.dataset.v==="train"?"flex":"none";
+ document.getElementById("title").textContent=b.dataset.v==="train"?`Semana ${wk+1}`:b.dataset.v==="diet"?"Alimentación":"Guía";
+ window.scrollTo(0,0)});
+
+/* ---------- calculadora ---------- */
+const P=store.get("prof",{});["kg","cm","age","sex"].forEach(id=>{const e=document.getElementById(id);if(P[id])e.value=P[id];e.oninput=calc});
+function calc(){
+ const kg=+document.getElementById("kg").value,cm=+document.getElementById("cm").value,age=+document.getElementById("age").value,sex=document.getElementById("sex").value;
+ store.set("prof",{kg,cm,age,sex});
+ const r=document.querySelectorAll("#res b");
+ if(!kg||!cm||!age){r.forEach(x=>x.textContent="—");return}
+ const bmr=10*kg+6.25*cm-5*age+(sex==="m"?5:-161);
+ const tdee=bmr*1.55;
+ let target=Math.round(tdee*0.78/10)*10;
+ target=Math.max(target,Math.round(bmr/10)*10, sex==="m"?1500:1200);
+ r[0].textContent=target.toLocaleString("es-CL");
+ r[1].textContent=Math.round(kg*1.8);
+ r[2].textContent=(kg*0.035).toFixed(1);
+}
+calc();
+
+/* ---------- temporizador ---------- */
+let tSec=store.get("tsec",60),tLeft=tSec,tInt=null,actx=null;
+const clock=document.getElementById("clock"),sheet=document.getElementById("sheet"),go=document.getElementById("tGo");
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+clock.textContent=fmt(tSec);
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.2);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.2)})}catch(e){}}
+function stop(){clearInterval(tInt);tInt=null;go.textContent="Iniciar"}
+document.getElementById("fab").onclick=()=>sheet.classList.add("on");
+document.getElementById("tClose").onclick=()=>sheet.classList.remove("on");
+sheet.onclick=e=>{if(e.target===sheet)sheet.classList.remove("on")};
+document.querySelectorAll(".tbtns button").forEach(b=>b.onclick=()=>{stop();tSec=+b.dataset.s;store.set("tsec",tSec);tLeft=tSec;clock.textContent=fmt(tLeft)});
+go.onclick=()=>{
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+ if(tInt){stop();return}
+ if(tLeft<=0)tLeft=tSec;
+ const end=Date.now()+tLeft*1000;go.textContent="Pausar";
+ tInt=setInterval(()=>{tLeft=Math.max(0,Math.round((end-Date.now())/1000));clock.textContent=fmt(tLeft);
+  if(tLeft<=0){stop();beep();clock.textContent="¡Dale!";tLeft=tSec;setTimeout(()=>clock.textContent=fmt(tSec),2500)}},250);
+};
+
+render();
+</script>
+</body>
+</html>
